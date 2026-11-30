@@ -33,13 +33,11 @@ function BeerList() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  
   useEffect(() => {
     const timer = setTimeout(() => setSearch(searchInput.trim()), 300);
     return () => clearTimeout(timer);
   }, [searchInput]);
 
-  
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -104,17 +102,19 @@ function BeerList() {
             to={`/beers/${beer.id}`}
             className="overflow-hidden rounded-2xl bg-neutral-900 transition hover:bg-neutral-800"
           >
-            <div className="flex aspect-square items-center justify-center bg-neutral-800 p-6">
+            <div className="aspect-square overflow-hidden bg-neutral-800">
               {beer.imageUrl ? (
                 <img
                   src={imageSrc(beer.imageUrl)}
                   alt={beer.name}
                   loading="lazy"
                   decoding="async"
-                  className="max-h-full max-w-full object-contain"
+                  className="size-full object-cover"
                 />
               ) : (
-                <span className="text-sm text-neutral-600">{t('beers.noImage')}</span>
+                <div className="flex size-full items-center justify-center text-sm text-neutral-600">
+                  {t('beers.noImage')}
+                </div>
               )}
             </div>
             <div className="p-4">

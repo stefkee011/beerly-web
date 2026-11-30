@@ -53,11 +53,13 @@ function BeerDetail() {
       </Link>
 
       <div className="mt-8 grid gap-10 md:grid-cols-2">
-        <div className="flex aspect-square items-center justify-center rounded-2xl bg-neutral-900 p-10">
+        <div className="aspect-square overflow-hidden rounded-2xl bg-neutral-900">
           {beer.imageUrl ? (
-            <img src={imageSrc(beer.imageUrl)} alt={beer.name} className="max-h-full max-w-full object-contain" />
+            <img src={imageSrc(beer.imageUrl)} alt={beer.name} className="size-full object-cover" />
           ) : (
-            <span className="text-sm text-neutral-600">{t('beers.noImage')}</span>
+            <div className="flex size-full items-center justify-center text-sm text-neutral-600">
+              {t('beers.noImage')}
+            </div>
           )}
         </div>
 

@@ -65,9 +65,9 @@ function AddBeer() {
     setPhotoError('');
     setUploading(true);
 
-      try {
-        const body = new FormData();
-        body.append('file', file);
+    try {
+      const body = new FormData();
+      body.append('file', file);
 
       const res = await fetch(`${API_URL}/api/images`, {
         method: 'POST',
@@ -111,8 +111,8 @@ function AddBeer() {
     setError('');
 
     if (!country || !imagePath) {
-        setError(t('addBeer.invalid'));
-        return;
+      setError(t('addBeer.invalid'));
+      return;
     }
 
     setSubmitting(true);
@@ -159,27 +159,27 @@ function AddBeer() {
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
         <div>
-            <label className={labelStyle}>{t('addBeer.photo')}</label>
+          <label className={labelStyle}>{t('addBeer.photo')}</label>
 
-            <label className="flex size-48 cursor-pointer items-center justify-center rounded-2xl bg-neutral-900 p-4 ring-1 ring-neutral-800 transition hover:bg-neutral-800">
-                {imagePath ? (
-                    <img src={imageSrc(imagePath)} alt="" className="max-h-full max-w-full object-contain" />
-                ) : (
-                  <span className="text-center text-sm text-neutral-500">
-                    {uploading ? t('addBeer.uploading') : t('addBeer.choosePhoto')}
-                  </span>
-                )}
-                <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={handleFile}
-                    disabled={uploading}
-                    className="hidden"
-                />
-            </label>
+          <label className="block size-48 cursor-pointer overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-neutral-800 transition hover:bg-neutral-800">
+            {imagePath ? (
+              <img src={imageSrc(imagePath)} alt="" className="size-full object-cover" />
+            ) : (
+              <span className="flex size-full items-center justify-center p-4 text-center text-sm text-neutral-500">
+                {uploading ? t('addBeer.uploading') : t('addBeer.choosePhoto')}
+              </span>
+            )}
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleFile}
+              disabled={uploading}
+              className="hidden"
+            />
+          </label>
 
-            {photoError && <p className="mt-2 text-sm text-red-400">{photoError}</p>}
-            {prefilled && <p className="mt-2 text-sm text-neutral-500">{t('addBeer.prefilled')}</p>}
+          {photoError && <p className="mt-2 text-sm text-red-400">{photoError}</p>}
+          {prefilled && <p className="mt-2 text-sm text-neutral-500">{t('addBeer.prefilled')}</p>}
         </div>
 
         <div>
