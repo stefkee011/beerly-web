@@ -21,10 +21,16 @@ export interface RankingEntry {
   uniqueBeerCount: number;
 }
 
-export interface LabelSuggestions {
-  name: string | null;
-  brewery: string | null;
-  style: string | null;
-  abvPercentage: number | null;
-  country: string | null;
+export interface Brewery {
+  id: number;
+  name: string;
+  country: string;
+  verified: boolean;
+}
+
+export interface BeerStyle {
+  id: number;
+  name: string;
+  family: string | null;
+  verified: boolean;
 }
